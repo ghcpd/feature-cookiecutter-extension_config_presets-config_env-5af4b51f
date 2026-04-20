@@ -1,0 +1,1178 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `74f5f5a5-ce8a-4a91-a960-066d1bc83ab8`  
+> - **Started:** 4/20/2026, 7:05:23 AM  
+> - **Duration:** 1m 45s  
+> - **Exported:** 4/20/2026, 7:07:08 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_9fcd8dd7.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task details now and will implement the requested change directly.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_9fcd8dd7.txt.**
+
+/tmp/prompt_9fcd8dd7.txt
+
+<details>
+<summary>69 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo  (read & edit files here)
+8. - Docker container: bugbash-e0b6f639  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## `{% now %}` tag in templates now outputs date AND time after upgrade
+12. 
+13. Hi, I just upgraded cookiecutter to the latest version and all of my templates that use the `{% now 'utc' %}` tag are now generating different output.
+14. 
+15. Before the upgrade, I had templates that stamp the creation date into a README or a license file header — like a simple copyright line:
+16. 
+17. ```
+18. Copyright (c) {% now 'utc' %} My Company
+19. ```
+20. 
+21. This used to produce something like:
+22. 
+23. ```
+24. Copyright (c) 2026-04-16 My Company
+25. ```
+26. 
+27. But after upgrading, I'm now getting:
+28. 
+29. ```
+30. Copyright (c) 2026-04-16 02:45:13 My Company
+31. ```
+32. 
+33. The time is being appended to the date now, which breaks the formatting in several of my templates. Some of my generated filenames also use the `now` tag and those are now creating weird directory names with colons and spaces in them.
+34. 
+35. I haven't changed anything in my templates — this started happening purely from the version bump. My `cookiecutter.json` doesn't set any special date configuration or anything unusual, it's a pretty vanilla setup.
+36. 
+37. I'm on Python 3.10, Ubuntu 22.04. I tried clearing my cookiecutter cache and reinstalling but same result. Maybe something changed with the arrow library dependency? Or maybe there's some new default somewhere that's picking up a different format?
+38. 
+39. For now I've worked around it by explicitly passing a format like `{% now 'utc', '%Y-%m-%d' %}` but that's a lot of templates to update. The old default behavior was fine — it shouldn't have changed in a minor update.
+40. 
+41. Thanks!
+42. 
+43. ## Setup (if needed)
+44. ```bash
+45. docker exec bugbash-e0b6f639 bash -c "cd /repo && pip install -e ."
+46. ```
+47. 
+48. ## Testing
+49. Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo are immediately visible
+50. in the container. No sync step is needed.
+51. ```bash
+52. docker exec bugbash-e0b6f639 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+53. ```
+54. 
+55. ## Workflow
+56. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo.
+57.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+58. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+59. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo.
+60. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+61.    docker exec bugbash-e0b6f639 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+62. 5. **Iterate** until all tests pass.
+63. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo && git diff` to output the final patch.
+64. 
+65. IMPORTANT:
+66. - Only modify files necessary to fix the bug.
+67. - Do NOT refactor or change unrelated code.
+68. - Ensure ALL existing tests still pass.
+69.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+I found the regression description; now I’m tracing the source and confirming the behavior in-container.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "\\bnow\\b|TimeExtension|arrow",
+  "path": "/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/environment.py:41:            'cookiecutter.extensions.TimeExtension',
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:12:import arrow
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:192:class TimeExtension(Extension):
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:203:    tags = {'now'}
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:224:        self, d: arrow.Arrow, datetime_format: str | None
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:238:        d = arrow.now(timezone)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:250:        return self._format_output(arrow.now(timezone), datetime_format)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `bash`
+
+**Run failing time test**
+
+$ docker exec bugbash-e0b6f639 bash -lc 'cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs'
+
+<details>
+<summary>27 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_time_extension.py::test_utc_default_datetime_format FAILED
+
+=================================== FAILURES ===================================
+_______________________ test_utc_default_datetime_format _______________________
+
+environment = <jinja2.environment.Environment object at 0x71df58f56c50>
+
+    def test_utc_default_datetime_format(environment) -> None:
+        """Verify default datetime format can be parsed."""
+        template = environment.from_string("{% now 'utc' %}")
+    
+>       assert template.render() == "2015-12-09"
+E       AssertionError: assert '2015-12-09 23:33:01' == '2015-12-09'
+E         
+E         - 2015-12-09
+E         + 2015-12-09 23:33:01
+
+tests/test_time_extension.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_time_extension.py::test_utc_default_datetime_format - AssertionError: assert '2015-12-09 23:33:01' == '2015-12-09'
+  
+  - 2015-12-09
+  + 2015-12-09 23:33:01
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.16s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `bash`
+
+**Check worktree state**
+
+$ cd /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo && git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `sql`
+
+**Track fix todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track fix todos",
+  "query": "INSERT OR REPLACE INTO todos (id, title, description, status) VALUES ('investigate-time-extension','Investigate now tag regression','Inspect cookiecutter TimeExtension and fix the default output regression for {% now %}.','in_progress'),('patch-time-extension','Patch time formatting','Update the extension so default {% now ''utc'' %} output remains date-only unless a format is explicitly provided.','pending'),('validate-time-tests','Validate time behavior','Run relevant pytest coverage in the container after the patch.','pending'); SELECT id, status FROM todos ORDER BY id;"
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. INSERT
+   3 row(s) inserted. Last inserted row ID: 3.
+
+2. SELECT
+   3 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | investigate-time-extension | in_progress |
+   | patch-time-extension | pending |
+   | validate-time-tests | pending |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py.**
+
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py (lines 180-270)
+
+<details>
+<summary>91 lines</summary>
+
+```
+180. 
+181.     def __init__(self, environment: Environment) -> None:
+182.         """Jinja2 Extension constructor."""
+183.         super().__init__(environment)
+184. 
+185.         def uuid4() -> str:
+186.             """Generate UUID4."""
+187.             return str(uuid.uuid4())
+188. 
+189.         environment.globals.update(uuid4=uuid4)
+190. 
+191. 
+192. class TimeExtension(Extension):
+193.     """Jinja2 Extension for dates and times.
+194. 
+195.     Supports per-template configuration via ``_extensions_config.time``:
+196. 
+197.     * ``preset`` – a named preset from :data:`DATETIME_FORMAT_PRESETS`
+198.       (default: :data:`DEFAULT_DATETIME_PRESET`).
+199.     * ``datetime_format`` – explicit ``strftime`` format string; takes
+200.       precedence over ``preset`` when both are given.
+201.     """
+202. 
+203.     tags = {'now'}
+204. 
+205.     def __init__(self, environment: Environment) -> None:
+206.         """Jinja2 Extension constructor."""
+207.         super().__init__(environment)
+208. 
+209.         config = _get_extension_config(environment, 'time')
+210. 
+211.         # Explicit format takes precedence; otherwise resolve preset name.
+212.         if 'datetime_format' in config:
+213.             default_format = config['datetime_format']
+214.         else:
+215.             preset = config.get('preset', DEFAULT_DATETIME_PRESET)
+216.             default_format = DATETIME_FORMAT_PRESETS.get(preset, '%Y-%m-%d')
+217. 
+218.         environment.extend(datetime_format=default_format)
+219. 
+220.         # Expose presets as a template global for introspection.
+221.         environment.globals['datetime_format_presets'] = DATETIME_FORMAT_PRESETS
+222. 
+223.     def _format_output(
+224.         self, d: arrow.Arrow, datetime_format: str | None
+225.     ) -> str:
+226.         """Format an Arrow datetime using the given or default format."""
+227.         if datetime_format is None:
+228.             datetime_format = self.environment.datetime_format  # type: ignore[attr-defined]
+229.         return d.strftime(datetime_format)
+230. 
+231.     def _datetime(
+232.         self,
+233.         timezone: str,
+234.         operator: str,
+235.         offset: str,
+236.         datetime_format: str | None,
+237.     ) -> str:
+238.         d = arrow.now(timezone)
+239. 
+240.         # parse shift params from offset and include operator
+241.         shift_params: dict[str, float] = {}
+242.         for param in offset.split(','):
+243.             interval, value = param.split('=')
+244.             shift_params[interval.strip()] = float(operator + value.strip())
+245.         d = d.shift(**shift_params)
+246. 
+247.         return self._format_output(d, datetime_format)
+248. 
+249.     def _now(self, timezone: str, datetime_format: str | None) -> str:
+250.         return self._format_output(arrow.now(timezone), datetime_format)
+251. 
+252.     def parse(self, parser: Parser) -> nodes.Output:
+253.         """Parse datetime template and add datetime value."""
+254.         lineno = next(parser.stream).lineno
+255. 
+256.         node = parser.parse_expression()
+257. 
+258.         if parser.stream.skip_if('comma'):
+259.             datetime_format = parser.parse_expression()
+260.         else:
+261.             datetime_format = nodes.Const(None)
+262. 
+263.         if isinstance(node, nodes.Add):
+264.             call_method = self.call_method(
+265.                 '_datetime',
+266.                 [node.left, nodes.Const('+'), node.right, datetime_format],
+267.                 lineno=lineno,
+268.             )
+269.         elif isinstance(node, nodes.Sub):
+270.             call_method = self.call_method(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/environment.py.**
+
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/environment.py (lines 1-80)
+
+<details>
+<summary>80 lines</summary>
+
+```
+1. """Jinja2 environment and extensions loading."""
+2. 
+3. from __future__ import annotations
+4. 
+5. from typing import Any
+6. 
+7. from jinja2 import Environment, StrictUndefined
+8. 
+9. from cookiecutter.exceptions import UnknownExtension
+10. from cookiecutter.extensions import DATETIME_FORMAT_PRESETS
+11. 
+12. 
+13. class ExtensionLoaderMixin:
+14.     """Mixin providing sane loading of extensions specified in a given context.
+15. 
+16.     The context is being extracted from the keyword arguments before calling
+17.     the next parent class in line of the child.
+18.     """
+19. 
+20.     def __init__(self, *, context: dict[str, Any] | None = None, **kwargs: Any) -> None:
+21.         """Initialize the Jinja2 Environment object while loading extensions.
+22. 
+23.         Does the following:
+24. 
+25.         1. Establishes default_extensions (currently just a Time feature)
+26.         2. Reads extensions set in the cookiecutter.json _extensions key.
+27.         3. Attempts to load the extensions. Provides useful error if fails.
+28.         4. Stores the context on the environment so extensions can read
+29.            per-extension configuration from ``_extensions_config``.
+30.         """
+31.         context = context or {}
+32. 
+33.         # Store context before super().__init__ so extensions can access it
+34.         # during their own initialization via _get_extension_config().
+35.         self._cookiecutter_context: dict[str, Any] = context  # type: ignore[misc]
+36. 
+37.         default_extensions = [
+38.             'cookiecutter.extensions.JsonifyExtension',
+39.             'cookiecutter.extensions.RandomStringExtension',
+40.             'cookiecutter.extensions.SlugifyExtension',
+41.             'cookiecutter.extensions.TimeExtension',
+42.             'cookiecutter.extensions.UUIDExtension',
+43.         ]
+44.         extensions = default_extensions + self._read_extensions(context)
+45. 
+46.         try:
+47.             super().__init__(extensions=extensions, **kwargs)  # type: ignore[call-arg]
+48.         except ImportError as err:
+49.             msg = f'Unable to load extension: {err}'
+50.             raise UnknownExtension(msg) from err
+51. 
+52.     def _read_extensions(self, context: dict[str, Any]) -> list[str]:
+53.         """Return list of extensions as str to be passed on to the Jinja2 env.
+54. 
+55.         If context does not contain the relevant info, return an empty
+56.         list instead.
+57.         """
+58.         try:
+59.             extensions = context['cookiecutter']['_extensions']
+60.         except KeyError:
+61.             return []
+62.         else:
+63.             return [str(ext) for ext in extensions]
+64. 
+65.     @staticmethod
+66.     def get_datetime_format_presets() -> dict[str, str]:
+67.         """Return the available datetime format preset names and patterns.
+68. 
+69.         Useful for tooling or documentation that wants to enumerate
+70.         the recognised preset names for ``_extensions_config.time.preset``.
+71.         """
+72.         return dict(DATETIME_FORMAT_PRESETS)
+73. 
+74. 
+75. class StrictEnvironment(ExtensionLoaderMixin, Environment):
+76.     """Create strict Jinja2 environment.
+77. 
+78.     Jinja2 environment will raise error on undefined variable in template-
+79.     rendering context.
+80.     """
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py.**
+
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py (lines 1-180)
+
+<details>
+<summary>180 lines</summary>
+
+```
+1. """Jinja2 extensions."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import json
+6. import string
+7. import uuid
+8. from collections.abc import Iterable
+9. from secrets import choice
+10. from typing import TYPE_CHECKING, Any
+11. 
+12. import arrow
+13. from jinja2 import Environment, nodes
+14. from jinja2.ext import Extension
+15. from slugify import slugify as pyslugify
+16. from slugify.slugify import DEFAULT_SEPARATOR
+17. 
+18. if TYPE_CHECKING:
+19.     import re
+20. 
+21.     from jinja2.parser import Parser
+22. 
+23. 
+24. DATETIME_FORMAT_PRESETS: dict[str, str] = {
+25.     'date': '%Y-%m-%d',
+26.     'datetime': '%Y-%m-%d %H:%M:%S',
+27.     'time': '%H:%M:%S',
+28.     'iso': '%Y-%m-%dT%H:%M:%S%z',
+29.     'year': '%Y',
+30.     'month': '%Y-%m',
+31. }
+32. """Mapping of human-friendly preset names to ``strftime`` format strings.
+33. 
+34. Template authors can reference these by name in ``_extensions_config``::
+35. 
+36.     {
+37.         "_extensions_config": {
+38.             "time": {"preset": "datetime"}
+39.         }
+40.     }
+41. """
+42. 
+43. DEFAULT_DATETIME_PRESET = 'datetime'
+44. """The preset applied when no explicit ``datetime_format`` is configured."""
+45. 
+46. 
+47. def _get_extension_config(
+48.     environment: Environment, extension_name: str
+49. ) -> dict[str, Any]:
+50.     """Retrieve per-extension configuration from the template context.
+51. 
+52.     Template authors can place an ``_extensions_config`` mapping inside
+53.     ``cookiecutter.json`` to customise extension behaviour on a per-template
+54.     basis.  For example::
+55. 
+56.         {
+57.             "_extensions_config": {
+58.                 "jsonify": {"indent": 2},
+59.                 "slugify": {"separator": "_"},
+60.                 "time":    {"preset": "datetime"}
+61.             }
+62.         }
+63. 
+64.     :param environment: The current Jinja2 environment.
+65.     :param extension_name: Short name of the extension (e.g. ``"jsonify"``).
+66.     :returns: Configuration dict for the extension, or ``{}`` if none.
+67.     """
+68.     ctx: dict[str, Any] = getattr(environment, '_cookiecutter_context', {})
+69.     cookiecutter_ctx = ctx.get('cookiecutter', {})
+70.     extensions_config = cookiecutter_ctx.get('_extensions_config', {})
+71.     return extensions_config.get(extension_name, {})
+72. 
+73. 
+74. class JsonifyExtension(Extension):
+75.     """Jinja2 extension to convert a Python object to JSON.
+76. 
+77.     Supports per-template configuration via ``_extensions_config.jsonify``:
+78. 
+79.     * ``indent`` – number of spaces for indentation (default: ``4``).
+80.     * ``sort_keys`` – whether to sort dictionary keys (default: ``True``).
+81.     * ``ensure_ascii`` – escape non-ASCII characters (default: ``False``).
+82.     """
+83. 
+84.     def __init__(self, environment: Environment) -> None:
+85.         """Initialize the extension with the given environment."""
+86.         super().__init__(environment)
+87. 
+88.         config = _get_extension_config(environment, 'jsonify')
+89.         default_indent: int = config.get('indent', 2)
+90.         default_sort_keys: bool = config.get('sort_keys', True)
+91.         default_ensure_ascii: bool = config.get('ensure_ascii', False)
+92. 
+93.         def jsonify(
+94.             obj: Any,
+95.             indent: int | None = default_indent,
+96.             sort_keys: bool = default_sort_keys,
+97.             ensure_ascii: bool = default_ensure_ascii,
+98.         ) -> str:
+99.             return json.dumps(
+100.                 obj,
+101.                 sort_keys=sort_keys,
+102.                 indent=indent,
+103.                 ensure_ascii=ensure_ascii,
+104.             )
+105. 
+106.         environment.filters['jsonify'] = jsonify
+107. 
+108. 
+109. class RandomStringExtension(Extension):
+110.     """Jinja2 extension to create a random string."""
+111. 
+112.     def __init__(self, environment: Environment) -> None:
+113.         """Jinja2 Extension Constructor."""
+114.         super().__init__(environment)
+115. 
+116.         def random_ascii_string(length: int, punctuation: bool = False) -> str:
+117.             if punctuation:
+118.                 corpus = f'{string.ascii_letters}{string.punctuation}'
+119.             else:
+120.                 corpus = string.ascii_letters
+121.             return "".join(choice(corpus) for _ in range(length))
+122. 
+123.         environment.globals.update(random_ascii_string=random_ascii_string)
+124. 
+125. 
+126. class SlugifyExtension(Extension):
+127.     """Jinja2 Extension to slugify string.
+128. 
+129.     Supports per-template configuration via ``_extensions_config.slugify``:
+130. 
+131.     * ``separator`` – character(s) between slug words (default: ``"-"``).
+132.     * ``lowercase`` – force lower-case output (default: ``True``).
+133.     """
+134. 
+135.     def __init__(self, environment: Environment) -> None:
+136.         """Jinja2 Extension constructor."""
+137.         super().__init__(environment)
+138. 
+139.         config = _get_extension_config(environment, 'slugify')
+140.         default_separator: str = config.get('separator', DEFAULT_SEPARATOR)
+141.         default_lowercase: bool = config.get('lowercase', True)
+142. 
+143.         def slugify(
+144.             value: str,
+145.             entities: bool = True,
+146.             decimal: bool = True,
+147.             hexadecimal: bool = True,
+148.             max_length: int = 0,
+149.             word_boundary: bool = False,
+150.             separator: str = default_separator,
+151.             save_order: bool = False,
+152.             stopwords: Iterable[str] = (),
+153.             regex_pattern: re.Pattern[str] | str | None = None,
+154.             lowercase: bool = default_lowercase,
+155.             replacements: Iterable[Iterable[str]] = (),
+156.             allow_unicode: bool = False,
+157.         ) -> str:
+158.             """Slugifies the value."""
+159.             return pyslugify(
+160.                 value,
+161.                 entities,
+162.                 decimal,
+163.                 hexadecimal,
+164.                 max_length,
+165.                 word_boundary,
+166.                 separator,
+167.                 save_order,
+168.                 stopwords,
+169.                 regex_pattern,
+170.                 lowercase,
+171.                 replacements,
+172.                 allow_unicode,
+173.             )
+174. 
+175.         environment.filters['slugify'] = slugify
+176. 
+177. 
+178. class UUIDExtension(Extension):
+179.     """Jinja2 Extension to generate uuid4 string."""
+180.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "DATETIME_FORMAT_PRESETS|DEFAULT_DATETIME_PRESET|datetime_format\\s*=",
+  "path": "/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>13 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/environment.py:10:from cookiecutter.extensions import DATETIME_FORMAT_PRESETS
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/environment.py:72:        return dict(DATETIME_FORMAT_PRESETS)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:24:DATETIME_FORMAT_PRESETS: dict[str, str] = {
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:43:DEFAULT_DATETIME_PRESET = 'datetime'
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:197:    * ``preset`` – a named preset from :data:`DATETIME_FORMAT_PRESETS`
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:198:      (default: :data:`DEFAULT_DATETIME_PRESET`).
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:215:            preset = config.get('preset', DEFAULT_DATETIME_PRESET)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:216:            default_format = DATETIME_FORMAT_PRESETS.get(preset, '%Y-%m-%d')
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:218:        environment.extend(datetime_format=default_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:221:        environment.globals['datetime_format_presets'] = DATETIME_FORMAT_PRESETS
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:228:            datetime_format = self.environment.datetime_format  # type: ignore[attr-defined]
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:259:            datetime_format = parser.parse_expression()
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py:261:            datetime_format = nodes.Const(None)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### 💬 Copilot
+
+I’ve traced the regression to the new default preset choice and am restoring the old date-only default.
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### ✅ `sql`
+
+**Advance todo status**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Advance todo status",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'investigate-time-extension'; UPDATE todos SET status = 'in_progress' WHERE id = 'patch-time-extension'; SELECT id, status FROM todos ORDER BY id;"
+}
+```
+
+</details>
+
+<details>
+<summary>12 lines</summary>
+
+```
+Executed 3 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+
+3. SELECT
+   3 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | investigate-time-extension | done |
+   | patch-time-extension | in_progress |
+   | validate-time-tests | pending |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py\n@@\n-DEFAULT_DATETIME_PRESET = 'datetime'\n+DEFAULT_DATETIME_PRESET = 'date'\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo/cookiecutter/extensions.py
+```
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### 💬 Copilot
+
+The fix is in; I’m running the relevant and broader checks now.
+
+---
+
+<sub>⏱️ 1m 27s</sub>
+
+### ✅ `bash`
+
+**Run time tests and full suite**
+
+$ docker exec bugbash-e0b6f639 bash -lc 'cd /repo && python3 -m pytest tests/test_time_extension.py -q && python3 -m pytest -q'
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (40.3 KB). Saved to: /tmp/copilot-tool-output-1776668806444-2yrnnr.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 9 items
+
+tests/test_time_extension.py::test_tz_is_required PASSED                 [ 11%]
+tests/test_time_extension.py::test_utc_default_datetime_format PASSED    [ 22%]
+tests/test_time_extension.
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Show final patch diff**
+
+$ cd /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_goldeneye_xjg6e15w/repo && git --no-pager diff -- cookiecutter/extensions.py
+
+<details>
+<summary>11 lines</summary>
+
+```diff
+diff --git a/cookiecutter/extensions.py b/cookiecutter/extensions.py
+index 352a314..3e2b240 100644
+--- a/cookiecutter/extensions.py
++++ b/cookiecutter/extensions.py
+@@ -40,7 +40,7 @@ Template authors can reference these by name in ``_extensions_config``::
+     }
+ """
+ 
+-DEFAULT_DATETIME_PRESET = 'datetime'
++DEFAULT_DATETIME_PRESET = 'date'
+ """The preset applied when no explicit ``datetime_format`` is configured."""
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 36s</sub>
+
+### ✅ `sql`
+
+**Complete todo status**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete todo status",
+  "query": "UPDATE todos SET status = 'done' WHERE id IN ('patch-time-extension','validate-time-tests'); SELECT id, status FROM todos ORDER BY id;"
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   2 row(s) updated.
+
+2. SELECT
+   3 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | investigate-time-extension | done |
+   | patch-time-extension | done |
+   | validate-time-tests | done |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 36s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776668806444-2yrnnr.txt.**
+
+/tmp/copilot-tool-output-1776668806444-2yrnnr.txt (lines -40--1)
+
+<details>
+<summary>231 lines</summary>
+
+```
+-40. ============================= test session starts ==============================
+-39. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+-38. cachedir: .pytest_cache
+-37. rootdir: /repo
+-36. configfile: pyproject.toml
+-35. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+-34. collecting ... collected 9 items
+-33. 
+-32. tests/test_time_extension.py::test_tz_is_required PASSED                 [ 11%]
+-31. tests/test_time_extension.py::test_utc_default_datetime_format PASSED    [ 22%]
+-30. tests/test_time_extension.py::test_accept_valid_timezones[utc] PASSED    [ 33%]
+-29. tests/test_time_extension.py::test_accept_valid_timezones[local] PASSED  [ 44%]
+-28. tests/test_time_extension.py::test_accept_valid_timezones[Europe/Berlin] PASSED [ 55%]
+-27. tests/test_time_extension.py::test_environment_datetime_format PASSED    [ 66%]
+-26. tests/test_time_extension.py::test_add_time PASSED                       [ 77%]
+-25. tests/test_time_extension.py::test_substract_time PASSED                 [ 88%]
+-24. tests/test_time_extension.py::test_offset_with_format PASSED             [100%]
+-23. 
+-22. ================================ tests coverage ================================
+-21. _______________ coverage: platform linux, python 3.10.20-final-0 _______________
+-20. 
+-19. Name                          Stmts   Miss  Cover   Missing
+-18. -----------------------------------------------------------
+-17. cookiecutter/__init__.py          2      0   100%
+-16. cookiecutter/cli.py              77     77     0%   3-258
+-15. cookiecutter/config.py           61     45    26%   38-39, 48-58, 63-86, 112-140
+-14. cookiecutter/environment.py      28     16    43%   31-50, 58-63, 72, 87
+-13. cookiecutter/exceptions.py       26      4    85%   137-139, 143
+-12. cookiecutter/extensions.py       92     27    71%   86-106, 114-123, 137-175, 183-189, 213
+-11. cookiecutter/find.py             16     16     0%   3-38
+-10. cookiecutter/generate.py        202    202     0%   3-466
+-9. cookiecutter/hooks.py            91     91     0%   3-201
+-8. cookiecutter/log.py              22     22     0%   3-56
+-7. cookiecutter/main.py             73     73     0%   8-212
+-6. cookiecutter/prompt.py          191    191     0%   3-438
+-5. cookiecutter/replay.py           25     25     0%   7-51
+-4. cookiecutter/repository.py       42     42     0%   3-139
+-3. cookiecutter/utils.py            53     31    42%   31-32, 40, 48-53, 62-68, 76-77, 83-89, 94-99, 104-106
+-2. cookiecutter/vcs.py              63     63     0%   3-139
+-1. cookiecutter/zipfile.py          64     64     0%   3-125
+0. -----------------------------------------------------------
+1. TOTAL                          1128    989    12%
+2. ============================== 9 passed in 0.26s ===============================
+3. ============================= test session starts ==============================
+4. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+5. cachedir: .pytest_cache
+6. rootdir: /repo
+7. configfile: pyproject.toml
+8. testpaths: tests
+9. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+10. collecting ... collected 383 items
+11. 
+12. tests/replay/test_dump.py::test_value_error_if_key_missing_in_context PASSED [  0%]
+13. tests/replay/test_dump.py::test_ioerror_if_replay_dir_creation_fails PASSED [  0%]
+14. tests/replay/test_dump.py::test_run_json_dump PASSED                     [  0%]
+15. tests/replay/test_load.py::test_value_error_if_key_missing_in_context PASSED [  1%]
+16. tests/replay/test_load.py::test_io_error_if_no_replay_file PASSED        [  1%]
+17. tests/replay/test_load.py::test_run_json_load PASSED                     [  1%]
+18. tests/replay/test_replay.py::test_get_replay_file_name[bar] PASSED       [  1%]
+19. tests/replay/test_replay.py::test_get_replay_file_name[bar.json] PASSED  [  2%]
+20. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs0] PASSED [  2%]
+21. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs1] PASSED [  2%]
+22. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs2] PASSED [  2%]
+23. tests/replay/test_replay.py::test_main_does_not_invoke_dump_but_load PASSED [  3%]
+24. tests/replay/test_replay.py::test_main_does_not_invoke_load_but_dump PASSED [  3%]
+25. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Simple expansion] PASSED [  3%]
+26. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Skip expansion (expansion not an abbreviation)] PASSED [  3%]
+27. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Expansion prefix] PASSED [  4%]
+28. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[expansion_override_builtin] PASSED [  4%]
+29. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[expansion_prefix_ignores_suffix] PASSED [  4%]
+30. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (github)] PASSED [  4%]
+31. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (gitlab)] PASSED [  5%]
+32. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (bitbucket)] PASSED [  5%]
+33. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion_prefix_not_0_in_braces PASSED [  5%]
+34. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[/path/to/zipfile.zip-False] PASSED [  6%]
+35. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[https://example.com/path/to/zipfile.zip-True] PASSED [  6%]
+36. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[http://example.com/path/to/zipfile.zip-True] PASSED [  6%]
+37. tests/repository/test_determine_repo_dir_clones_repo.py::test_repository_url_should_clone PASSED [  6%]
+38. tests/repository/test_determine_repo_dir_clones_repo.py::test_repository_url_with_no_context_file PASSED [  7%]
+39. tests/repository/test_determine_repo_dir_finds_existing_cookiecutter.py::test_should_find_existing_cookiecutter PASSED [  7%]
+40. tests/repository/test_determine_repo_dir_finds_subdirectories.py::test_should_find_existing_cookiecutter PASSED [  7%]
+41. tests/repository/test_determine_repo_dir_finds_subdirectories.py::test_local_repo_typo PASSED [  7%]
+42. tests/repository/test_determine_repository_should_use_local_repo.py::test_finds_local_repo PASSED [  8%]
+43. tests/repository/test_determine_repository_should_use_local_repo.py::test_local_repo_with_no_context_raises PASSED [  8%]
+44. tests/repository/test_determine_repository_should_use_local_repo.py::test_local_repo_typo PASSED [  8%]
+45. tests/repository/test_is_repo_url.py::test_is_zip_file[/path/to/zipfile.zip] PASSED [  8%]
+46. tests/repository/test_is_repo_url.py::test_is_zip_file[https://example.com/path/to/zipfile.zip] PASSED [  9%]
+47. tests/repository/test_is_repo_url.py::test_is_zip_file[http://example.com/path/to/zipfile.zip] PASSED [  9%]
+48. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[gitolite@server:team/repo] PASSED [  9%]
+49. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[git@github.com:audreyfeldroy/cookiecutter.git] PASSED [  9%]
+50. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[https://github.com/cookiecutter/cookiecutter.git] PASSED [ 10%]
+51. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[git+https://private.com/gitrepo] PASSED [ 10%]
+52. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[hg+https://private.com/mercurialrepo] PASSED [ 10%]
+53. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[https://bitbucket.org/pokoli/cookiecutter.hg] PASSED [ 10%]
+54. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[file://server/path/to/repo.git] PASSED [ 11%]
+55. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[/audreyr/cookiecutter.git] PASSED [ 11%]
+56. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[/home/audreyr/cookiecutter] PASSED [ 11%]
+57. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[c:\\users\\foo\\appdata\\local\\temp\\1\\pytest-0\\test_default_output_dir0\\template] PASSED [ 12%]
+58. tests/repository/test_is_repo_url.py::test_expand_abbreviations PASSED   [ 12%]
+59. tests/repository/test_repository_has_cookiecutter_json.py::test_valid_repository PASSED [ 12%]
+60. tests/repository/test_repository_has_cookiecutter_json.py::test_invalid_repository[tests/fake-repo-bad] PASSED [ 12%]
+61. tests/repository/test_repository_has_cookiecutter_json.py::test_invalid_repository[tests/unknown-repo] PASSED [ 13%]
+62. tests/test_abort_generate_on_hook_error.py::test_hooks_raises_errors[pre_gen_hook_raises_error] PASSED [ 13%]
+63. tests/test_abort_generate_on_hook_error.py::test_hooks_raises_errors[post_gen_hook_raises_error] PASSED [ 13%]
+64. tests/test_cli.py::test_cli_version[-V] PASSED                           [ 13%]
+65. tests/test_cli.py::test_cli_version[--version] PASSED                    [ 14%]
+66. tests/test_cli.py::test_cli_error_on_existing_output_directory PASSED    [ 14%]
+67. tests/test_cli.py::test_cli PASSED                                       [ 14%]
+68. tests/test_cli.py::test_cli_verbose PASSED                               [ 14%]
+69. tests/test_cli.py::test_cli_replay PASSED                                [ 15%]
+70. tests/test_cli.py::test_cli_replay_file PASSED                           [ 15%]
+71. tests/test_cli.py::test_cli_replay_generated PASSED                      [ 15%]
+72. tests/test_cli.py::test_cli_exit_on_noinput_and_replay PASSED            [ 15%]
+73. tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[-f] PASSED [ 16%]
+74. tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[--overwrite-if-exists] PASSED [ 16%]
+75. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_does_not_exist[-f] PASSED [ 16%]
+76. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_does_not_exist[--overwrite-if-exists] PASSED [ 16%]
+77. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_exists[-f] PASSED [ 17%]
+78. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_exists[--overwrite-if-exists] PASSED [ 17%]
+79. tests/test_cli.py::test_cli_output_dir[-o] PASSED                        [ 17%]
+80. tests/test_cli.py::test_cli_output_dir[--output-dir] PASSED              [ 18%]
+81. tests/test_cli.py::test_cli_help[-h] PASSED                              [ 18%]
+82. tests/test_cli.py::test_cli_help[--help] PASSED                          [ 18%]
+83. tests/test_cli.py::test_cli_help[help] PASSED                            [ 18%]
+84. tests/test_cli.py::test_user_config PASSED                               [ 19%]
+85. tests/test_cli.py::test_default_user_config_overwrite PASSED             [ 19%]
+86. tests/test_cli.py::test_default_user_config PASSED                       [ 19%]
+87. tests/test_cli.py::test_echo_undefined_variable_error PASSED             [ 19%]
+88. tests/test_cli.py::test_echo_unknown_extension_error PASSED              [ 20%]
+89. tests/test_cli.py::test_local_extension PASSED                           [ 20%]
+90. tests/test_cli.py::test_local_extension_not_available PASSED             [ 20%]
+91. tests/test_cli.py::test_cli_extra_context PASSED                         [ 20%]
+92. tests/test_cli.py::test_cli_extra_context_invalid_format PASSED          [ 21%]
+93. tests/test_cli.py::test_debug_file_non_verbose PASSED                    [ 21%]
+94. tests/test_cli.py::test_debug_file_verbose PASSED                        [ 21%]
+95. tests/test_cli.py::test_debug_list_installed_templates PASSED            [ 21%]
+96. tests/test_cli.py::test_debug_list_installed_templates_failure PASSED    [ 22%]
+97. tests/test_cli.py::test_directory_repo PASSED                            [ 22%]
+98. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=yes-None-True] PASSED [ 22%]
+99. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=no-None-False] PASSED [ 22%]
+100. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-yes-True] PASSED [ 23%]
+101. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-no-False] PASSED [ 23%]
+102. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=yes-None-True] PASSED [ 23%]
+103. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=no-None-False] PASSED [ 24%]
+104. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-yes-True] PASSED [ 24%]
+105. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-no-False] PASSED [ 24%]
+106. tests/test_cli.py::test_cli_with_json_decoding_error PASSED              [ 24%]
+107. tests/test_cli.py::test_cli_with_pre_prompt_hook PASSED                  [ 25%]
+108. tests/test_cli.py::test_cli_with_pre_prompt_hook_fail PASSED             [ 25%]
+109. tests/test_cookiecutter_invocation.py::test_should_invoke_main PASSED    [ 25%]
+110. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_project_dir[tests/fake-repo-pre/] PASSED [ 25%]
+111. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_project_dir[tests/fake-repo-pre] PASSED [ 26%]
+112. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_extra_context PASSED [ 26%]
+113. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_templated_context PASSED [ 26%]
+114. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_rendered_file PASSED [ 26%]
+115. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_dict_values_in_context PASSED [ 27%]
+116. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_template_cleanup PASSED [ 27%]
+117. tests/test_cookiecutter_local_with_input.py::test_cookiecutter_local_with_input PASSED [ 27%]
+118. tests/test_cookiecutter_local_with_input.py::test_cookiecutter_input_extra_context PASSED [ 27%]
+119. tests/test_cookiecutter_nested_templates.py::test_cookiecutter_nested_templates[fake-nested-templates-fake-project] PASSED [ 28%]
+120. tests/test_cookiecutter_nested_templates.py::test_cookiecutter_nested_templates[fake-nested-templates-old-style-fake-package] PASSED [ 28%]
+121. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[pre_gen_hook] PASSED [ 28%]
+122. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[post_gen_hook] PASSED [ 28%]
+123. tests/test_default_extensions.py::test_jinja2_time_extension PASSED      [ 29%]
+124. tests/test_default_extensions.py::test_jinja2_slugify_extension PASSED   [ 29%]
+125. tests/test_default_extensions.py::test_jinja2_uuid_extension PASSED      [ 29%]
+126. tests/test_environment.py::test_env_should_raise_for_unknown_extension PASSED [ 30%]
+127. tests/test_environment.py::test_env_should_come_with_default_extensions PASSED [ 30%]
+128. tests/test_exceptions.py::test_undefined_variable_to_str PASSED          [ 30%]
+129. tests/test_find.py::test_find_template[template with default jinja strings] PASSED [ 30%]
+130. tests/test_find.py::test_find_template[template with custom jinja strings] PASSED [ 31%]
+131. tests/test_find.py::test_find_template[template with custom jinja strings but folder with default jinja strings] PASSED [ 31%]
+132. tests/test_find.py::test_find_template[template missing folder] PASSED   [ 31%]
+133. tests/test_generate_context.py::test_generate_context[input_params0-expected_context0] PASSED [ 31%]
+134. tests/test_generate_context.py::test_generate_context[input_params1-expected_context1] PASSED [ 32%]
+135. tests/test_generate_context.py::test_generate_context[input_params2-expected_context2] PASSED [ 32%]
+136. tests/test_generate_context.py::test_generate_context[input_params3-expected_context3] PASSED [ 32%]
+137. tests/test_generate_context.py::test_generate_context_with_json_decoding_error PASSED [ 32%]
+138. tests/test_generate_context.py::test_default_context_replacement_in_generate_context PASSED [ 33%]
+139. tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars PASSED [ 33%]
+140. tests/test_generate_context.py::test_apply_overwrites_does_include_unused_variables PASSED [ 33%]
+141. tests/test_generate_context.py::test_apply_overwrites_sets_non_list_value PASSED [ 33%]
+142. tests/test_generate_context.py::test_apply_overwrites_does_not_modify_choices_for_invalid_overwrite PASSED [ 34%]
+143. tests/test_generate_context.py::test_apply_overwrites_invalid_overwrite PASSED [ 34%]
+144. tests/test_generate_context.py::test_apply_overwrites_sets_multichoice_values PASSED [ 34%]
+145. tests/test_generate_context.py::test_apply_overwrites_invalid_multichoice_values PASSED [ 34%]
+146. tests/test_generate_context.py::test_apply_overwrites_error_additional_values PASSED [ 35%]
+147. tests/test_generate_context.py::test_apply_overwrites_in_dictionaries PASSED [ 35%]
+148. tests/test_generate_context.py::test_apply_overwrites_sets_default_for_choice_variable PASSED [ 35%]
+149. tests/test_generate_context.py::test_apply_overwrites_in_nested_dict PASSED [ 36%]
+150. tests/test_generate_context.py::test_apply_overwrite_context_as_in_nested_dict_with_additional_values PASSED [ 36%]
+151. tests/test_generate_context.py::test_apply_overwrites_in_nested_dict_additional_values PASSED [ 36%]
+152. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[1-expected0] PASSED [ 36%]
+153. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[true-expected1] PASSED [ 37%]
+154. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[t-expected2] PASSED [ 37%]
+155. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[yes-expected3] PASSED [ 37%]
+156. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[y-expected4] PASSED [ 37%]
+157. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[on-expected5] PASSED [ 38%]
+158. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[0-expected6] PASSED [ 38%]
+159. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[false-expected7] PASSED [ 38%]
+160. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[f-expected8] PASSED [ 38%]
+161. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[no-expected9] PASSED [ 39%]
+162. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[n-expected10] PASSED [ 39%]
+163. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[off-expected11] PASSED [ 39%]
+164. tests/test_generate_context.py::test_apply_overwrites_error_overwrite_value_as_boolean_string PASSED [ 39%]
+165. tests/test_generate_copy_without_render.py::test_generate_copy_without_render_extensions PASSED [ 40%]
+166. tests/test_generate_copy_without_render_override.py::test_generate_copy_without_render_extensions PASSED [ 40%]
+167. tests/test_generate_file.py::test_generate_file PASSED                   [ 40%]
+168. tests/test_generate_file.py::test_generate_file_jsonify_filter PASSED    [ 40%]
+169. tests/test_generate_file.py::test_generate_file_random_ascii_string[True-10] PASSED [ 41%]
+170. tests/test_generate_file.py::test_generate_file_random_ascii_string[True-40] PASSED [ 41%]
+171. tests/test_generate_file.py::test_generate_file_random_ascii_string[False-10] PASSED [ 41%]
+172. tests/test_generate_file.py::test_generate_file_random_ascii_string[False-40] PASSED [ 42%]
+173. tests/test_generate_file.py::test_generate_file_with_true_condition PASSED [ 42%]
+174. tests/test_generate_file.py::test_generate_file_with_false_condition PASSED [ 42%]
+175. tests/test_generate_file.py::test_generate_file_verbose_template_syntax_error PASSED [ 42%]
+176. tests/test_generate_file.py::test_generate_file_does_not_translate_lf_newlines_to_crlf PASSED [ 43%]
+177. tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf PASSED [ 43%]
+178. tests/test_generate_file.py::test_generate_file_handles_mixed_line_endings PASSED [ 43%]
+179. tests/test_generate_files.py::test_generate_files_nontemplated_exception PASSED [ 43%]
+180. tests/test_generate_files.py::test_generate_files PASSED                 [ 44%]
+181. tests/test_generate_files.py::test_generate_files_with_linux_newline PASSED [ 44%]
+182. tests/test_generate_files.py::test_generate_files_with_jinja2_environment PASSED [ 44%]
+183. tests/test_generate_files.py::test_generate_files_with_trailing_newline_forced_to_linux_by_context PASSED [ 44%]
+184. tests/test_generate_files.py::test_generate_files_with_windows_newline PASSED [ 45%]
+185. tests/test_generate_files.py::test_generate_files_with_windows_newline_forced_to_linux_by_context PASSED [ 45%]
+186. tests/test_generate_files.py::test_generate_files_binaries PASSED        [ 45%]
+187. tests/test_generate_files.py::test_generate_files_absolute_path PASSED   [ 45%]
+188. tests/test_generate_files.py::test_generate_files_output_dir PASSED      [ 46%]
+189. tests/test_generate_files.py::test_generate_files_permissions PASSED     [ 46%]
+
+[Output truncated. Use view_range=[190, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 464 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 45s</sub>
+
+### 💬 Copilot
+
+Fixed: the default `TimeExtension` behavior is restored, so `{% now 'utc' %}` once again renders a date like `2026-04-16` unless a template explicitly asks for a datetime format.
+
+The regression came from the new default preset being set to `datetime`; I changed that default back to `date` for backward compatibility.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
