@@ -1,0 +1,68 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo  (read & edit files here)
+- Docker container: bugbash-ecc8d1d6  (test here, repo mounted at /repo)
+
+## Problem Statement
+## `{% now %}` tag in templates now outputs date AND time after upgrade
+
+Hi, I just upgraded cookiecutter to the latest version and all of my templates that use the `{% now 'utc' %}` tag are now generating different output.
+
+Before the upgrade, I had templates that stamp the creation date into a README or a license file header — like a simple copyright line:
+
+```
+Copyright (c) {% now 'utc' %} My Company
+```
+
+This used to produce something like:
+
+```
+Copyright (c) 2026-04-16 My Company
+```
+
+But after upgrading, I'm now getting:
+
+```
+Copyright (c) 2026-04-16 02:45:13 My Company
+```
+
+The time is being appended to the date now, which breaks the formatting in several of my templates. Some of my generated filenames also use the `now` tag and those are now creating weird directory names with colons and spaces in them.
+
+I haven't changed anything in my templates — this started happening purely from the version bump. My `cookiecutter.json` doesn't set any special date configuration or anything unusual, it's a pretty vanilla setup.
+
+I'm on Python 3.10, Ubuntu 22.04. I tried clearing my cookiecutter cache and reinstalling but same result. Maybe something changed with the arrow library dependency? Or maybe there's some new default somewhere that's picking up a different format?
+
+For now I've worked around it by explicitly passing a format like `{% now 'utc', '%Y-%m-%d' %}` but that's a lot of templates to update. The old default behavior was fine — it shouldn't have changed in a minor update.
+
+Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-ecc8d1d6 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-ecc8d1d6 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-ecc8d1d6 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

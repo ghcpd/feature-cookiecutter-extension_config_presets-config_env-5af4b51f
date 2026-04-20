@@ -1,0 +1,921 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `dd0e15f7-da7c-4ea0-90d0-48e3eacb34d1`  
+> - **Started:** 4/20/2026, 7:05:22 AM  
+> - **Duration:** 1m 8s  
+> - **Exported:** 4/20/2026, 7:06:31 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_c13eff30.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_c13eff30.txt.**
+
+/tmp/prompt_c13eff30.txt
+
+<details>
+<summary>69 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo  (read & edit files here)
+8. - Docker container: bugbash-ecc8d1d6  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## `{% now %}` tag in templates now outputs date AND time after upgrade
+12. 
+13. Hi, I just upgraded cookiecutter to the latest version and all of my templates that use the `{% now 'utc' %}` tag are now generating different output.
+14. 
+15. Before the upgrade, I had templates that stamp the creation date into a README or a license file header — like a simple copyright line:
+16. 
+17. ```
+18. Copyright (c) {% now 'utc' %} My Company
+19. ```
+20. 
+21. This used to produce something like:
+22. 
+23. ```
+24. Copyright (c) 2026-04-16 My Company
+25. ```
+26. 
+27. But after upgrading, I'm now getting:
+28. 
+29. ```
+30. Copyright (c) 2026-04-16 02:45:13 My Company
+31. ```
+32. 
+33. The time is being appended to the date now, which breaks the formatting in several of my templates. Some of my generated filenames also use the `now` tag and those are now creating weird directory names with colons and spaces in them.
+34. 
+35. I haven't changed anything in my templates — this started happening purely from the version bump. My `cookiecutter.json` doesn't set any special date configuration or anything unusual, it's a pretty vanilla setup.
+36. 
+37. I'm on Python 3.10, Ubuntu 22.04. I tried clearing my cookiecutter cache and reinstalling but same result. Maybe something changed with the arrow library dependency? Or maybe there's some new default somewhere that's picking up a different format?
+38. 
+39. For now I've worked around it by explicitly passing a format like `{% now 'utc', '%Y-%m-%d' %}` but that's a lot of templates to update. The old default behavior was fine — it shouldn't have changed in a minor update.
+40. 
+41. Thanks!
+42. 
+43. ## Setup (if needed)
+44. ```bash
+45. docker exec bugbash-ecc8d1d6 bash -c "cd /repo && pip install -e ."
+46. ```
+47. 
+48. ## Testing
+49. Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo are immediately visible
+50. in the container. No sync step is needed.
+51. ```bash
+52. docker exec bugbash-ecc8d1d6 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+53. ```
+54. 
+55. ## Workflow
+56. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo.
+57.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+58. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+59. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo.
+60. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+61.    docker exec bugbash-ecc8d1d6 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+62. 5. **Iterate** until all tests pass.
+63. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo && git diff` to output the final patch.
+64. 
+65. IMPORTANT:
+66. - Only modify files necessary to fix the bug.
+67. - Do NOT refactor or change unrelated code.
+68. - Ensure ALL existing tests still pass.
+69.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue narrowed to the time template extension, and I’m tracing where the default format is chosen before changing anything.
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "\\bnow\\b|datetime|arrow|strftime",
+  "path": "/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>34 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/environment.py:66:    def get_datetime_format_presets() -> dict[str, str]:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/environment.py:67:        """Return the available datetime format preset names and patterns.
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:12:import arrow
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:26:    'datetime': '%Y-%m-%d %H:%M:%S',
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:32:"""Mapping of human-friendly preset names to ``strftime`` format strings.
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:38:            "time": {"preset": "datetime"}
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:43:DEFAULT_DATETIME_PRESET = 'datetime'
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:44:"""The preset applied when no explicit ``datetime_format`` is configured."""
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:60:                "time":    {"preset": "datetime"}
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:199:    * ``datetime_format`` – explicit ``strftime`` format string; takes
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:203:    tags = {'now'}
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:212:        if 'datetime_format' in config:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:213:            default_format = config['datetime_format']
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:218:        environment.extend(datetime_format=default_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:221:        environment.globals['datetime_format_presets'] = DATETIME_FORMAT_PRESETS
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:224:        self, d: arrow.Arrow, datetime_format: str | None
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:226:        """Format an Arrow datetime using the given or default format."""
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:227:        if datetime_format is None:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:228:            datetime_format = self.environment.datetime_format  # type: ignore[attr-defined]
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:229:        return d.strftime(datetime_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:231:    def _datetime(
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:236:        datetime_format: str | None,
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:238:        d = arrow.now(timezone)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:247:        return self._format_output(d, datetime_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:249:    def _now(self, timezone: str, datetime_format: str | None) -> str:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:250:        return self._format_output(arrow.now(timezone), datetime_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:253:        """Parse datetime template and add datetime value."""
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:259:            datetime_format = parser.parse_expression()
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:261:            datetime_format = nodes.Const(None)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:265:                '_datetime',
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:266:                [node.left, nodes.Const('+'), node.right, datetime_format],
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:271:                '_datetime',
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:272:                [node.left, nodes.Const('-'), node.right, datetime_format],
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:278:                [node, datetime_format],
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo**
+
+"cookiecutter/**/*.py" in /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/utils.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/hooks.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/environment.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/find.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/replay.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/__main__.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/__init__.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/cli.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/main.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/prompt.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/generate.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/vcs.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/config.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/zipfile.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/log.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/exceptions.py
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/repository.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `bash`
+
+**Check repo status**
+
+$ cd /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo && git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### 💬 Copilot
+
+I found the likely regression: the default preset for `{% now %}` appears to have shifted from a date-only format to a datetime preset. I’m reading the extension wiring to confirm the safest place to restore the old default without affecting explicit config.
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py.**
+
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py (lines 1-340)
+
+<details>
+<summary>282 lines</summary>
+
+```
+1. """Jinja2 extensions."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import json
+6. import string
+7. import uuid
+8. from collections.abc import Iterable
+9. from secrets import choice
+10. from typing import TYPE_CHECKING, Any
+11. 
+12. import arrow
+13. from jinja2 import Environment, nodes
+14. from jinja2.ext import Extension
+15. from slugify import slugify as pyslugify
+16. from slugify.slugify import DEFAULT_SEPARATOR
+17. 
+18. if TYPE_CHECKING:
+19.     import re
+20. 
+21.     from jinja2.parser import Parser
+22. 
+23. 
+24. DATETIME_FORMAT_PRESETS: dict[str, str] = {
+25.     'date': '%Y-%m-%d',
+26.     'datetime': '%Y-%m-%d %H:%M:%S',
+27.     'time': '%H:%M:%S',
+28.     'iso': '%Y-%m-%dT%H:%M:%S%z',
+29.     'year': '%Y',
+30.     'month': '%Y-%m',
+31. }
+32. """Mapping of human-friendly preset names to ``strftime`` format strings.
+33. 
+34. Template authors can reference these by name in ``_extensions_config``::
+35. 
+36.     {
+37.         "_extensions_config": {
+38.             "time": {"preset": "datetime"}
+39.         }
+40.     }
+41. """
+42. 
+43. DEFAULT_DATETIME_PRESET = 'datetime'
+44. """The preset applied when no explicit ``datetime_format`` is configured."""
+45. 
+46. 
+47. def _get_extension_config(
+48.     environment: Environment, extension_name: str
+49. ) -> dict[str, Any]:
+50.     """Retrieve per-extension configuration from the template context.
+51. 
+52.     Template authors can place an ``_extensions_config`` mapping inside
+53.     ``cookiecutter.json`` to customise extension behaviour on a per-template
+54.     basis.  For example::
+55. 
+56.         {
+57.             "_extensions_config": {
+58.                 "jsonify": {"indent": 2},
+59.                 "slugify": {"separator": "_"},
+60.                 "time":    {"preset": "datetime"}
+61.             }
+62.         }
+63. 
+64.     :param environment: The current Jinja2 environment.
+65.     :param extension_name: Short name of the extension (e.g. ``"jsonify"``).
+66.     :returns: Configuration dict for the extension, or ``{}`` if none.
+67.     """
+68.     ctx: dict[str, Any] = getattr(environment, '_cookiecutter_context', {})
+69.     cookiecutter_ctx = ctx.get('cookiecutter', {})
+70.     extensions_config = cookiecutter_ctx.get('_extensions_config', {})
+71.     return extensions_config.get(extension_name, {})
+72. 
+73. 
+74. class JsonifyExtension(Extension):
+75.     """Jinja2 extension to convert a Python object to JSON.
+76. 
+77.     Supports per-template configuration via ``_extensions_config.jsonify``:
+78. 
+79.     * ``indent`` – number of spaces for indentation (default: ``4``).
+80.     * ``sort_keys`` – whether to sort dictionary keys (default: ``True``).
+81.     * ``ensure_ascii`` – escape non-ASCII characters (default: ``False``).
+82.     """
+83. 
+84.     def __init__(self, environment: Environment) -> None:
+85.         """Initialize the extension with the given environment."""
+86.         super().__init__(environment)
+87. 
+88.         config = _get_extension_config(environment, 'jsonify')
+89.         default_indent: int = config.get('indent', 2)
+90.         default_sort_keys: bool = config.get('sort_keys', True)
+91.         default_ensure_ascii: bool = config.get('ensure_ascii', False)
+92. 
+93.         def jsonify(
+94.             obj: Any,
+95.             indent: int | None = default_indent,
+96.             sort_keys: bool = default_sort_keys,
+97.             ensure_ascii: bool = default_ensure_ascii,
+98.         ) -> str:
+99.             return json.dumps(
+100.                 obj,
+101.                 sort_keys=sort_keys,
+102.                 indent=indent,
+103.                 ensure_ascii=ensure_ascii,
+104.             )
+105. 
+106.         environment.filters['jsonify'] = jsonify
+107. 
+108. 
+109. class RandomStringExtension(Extension):
+110.     """Jinja2 extension to create a random string."""
+111. 
+112.     def __init__(self, environment: Environment) -> None:
+113.         """Jinja2 Extension Constructor."""
+114.         super().__init__(environment)
+115. 
+116.         def random_ascii_string(length: int, punctuation: bool = False) -> str:
+117.             if punctuation:
+118.                 corpus = f'{string.ascii_letters}{string.punctuation}'
+119.             else:
+120.                 corpus = string.ascii_letters
+121.             return "".join(choice(corpus) for _ in range(length))
+122. 
+123.         environment.globals.update(random_ascii_string=random_ascii_string)
+124. 
+125. 
+126. class SlugifyExtension(Extension):
+127.     """Jinja2 Extension to slugify string.
+128. 
+129.     Supports per-template configuration via ``_extensions_config.slugify``:
+130. 
+131.     * ``separator`` – character(s) between slug words (default: ``"-"``).
+132.     * ``lowercase`` – force lower-case output (default: ``True``).
+133.     """
+134. 
+135.     def __init__(self, environment: Environment) -> None:
+136.         """Jinja2 Extension constructor."""
+137.         super().__init__(environment)
+138. 
+139.         config = _get_extension_config(environment, 'slugify')
+140.         default_separator: str = config.get('separator', DEFAULT_SEPARATOR)
+141.         default_lowercase: bool = config.get('lowercase', True)
+142. 
+143.         def slugify(
+144.             value: str,
+145.             entities: bool = True,
+146.             decimal: bool = True,
+147.             hexadecimal: bool = True,
+148.             max_length: int = 0,
+149.             word_boundary: bool = False,
+150.             separator: str = default_separator,
+151.             save_order: bool = False,
+152.             stopwords: Iterable[str] = (),
+153.             regex_pattern: re.Pattern[str] | str | None = None,
+154.             lowercase: bool = default_lowercase,
+155.             replacements: Iterable[Iterable[str]] = (),
+156.             allow_unicode: bool = False,
+157.         ) -> str:
+158.             """Slugifies the value."""
+159.             return pyslugify(
+160.                 value,
+161.                 entities,
+162.                 decimal,
+163.                 hexadecimal,
+164.                 max_length,
+165.                 word_boundary,
+166.                 separator,
+167.                 save_order,
+168.                 stopwords,
+169.                 regex_pattern,
+170.                 lowercase,
+171.                 replacements,
+172.                 allow_unicode,
+173.             )
+174. 
+175.         environment.filters['slugify'] = slugify
+176. 
+177. 
+178. class UUIDExtension(Extension):
+179.     """Jinja2 Extension to generate uuid4 string."""
+180. 
+181.     def __init__(self, environment: Environment) -> None:
+182.         """Jinja2 Extension constructor."""
+183.         super().__init__(environment)
+184. 
+185.         def uuid4() -> str:
+186.             """Generate UUID4."""
+187.             return str(uuid.uuid4())
+188. 
+189.         environment.globals.update(uuid4=uuid4)
+190. 
+191. 
+192. class TimeExtension(Extension):
+193.     """Jinja2 Extension for dates and times.
+194. 
+195.     Supports per-template configuration via ``_extensions_config.time``:
+196. 
+197.     * ``preset`` – a named preset from :data:`DATETIME_FORMAT_PRESETS`
+198.       (default: :data:`DEFAULT_DATETIME_PRESET`).
+199.     * ``datetime_format`` – explicit ``strftime`` format string; takes
+200.       precedence over ``preset`` when both are given.
+201.     """
+202. 
+203.     tags = {'now'}
+204. 
+205.     def __init__(self, environment: Environment) -> None:
+206.         """Jinja2 Extension constructor."""
+207.         super().__init__(environment)
+208. 
+209.         config = _get_extension_config(environment, 'time')
+210. 
+211.         # Explicit format takes precedence; otherwise resolve preset name.
+212.         if 'datetime_format' in config:
+213.             default_format = config['datetime_format']
+214.         else:
+215.             preset = config.get('preset', DEFAULT_DATETIME_PRESET)
+216.             default_format = DATETIME_FORMAT_PRESETS.get(preset, '%Y-%m-%d')
+217. 
+218.         environment.extend(datetime_format=default_format)
+219. 
+220.         # Expose presets as a template global for introspection.
+221.         environment.globals['datetime_format_presets'] = DATETIME_FORMAT_PRESETS
+222. 
+223.     def _format_output(
+224.         self, d: arrow.Arrow, datetime_format: str | None
+225.     ) -> str:
+226.         """Format an Arrow datetime using the given or default format."""
+227.         if datetime_format is None:
+228.             datetime_format = self.environment.datetime_format  # type: ignore[attr-defined]
+229.         return d.strftime(datetime_format)
+230. 
+231.     def _datetime(
+232.         self,
+233.         timezone: str,
+234.         operator: str,
+235.         offset: str,
+236.         datetime_format: str | None,
+237.     ) -> str:
+238.         d = arrow.now(timezone)
+239. 
+240.         # parse shift params from offset and include operator
+241.         shift_params: dict[str, float] = {}
+242.         for param in offset.split(','):
+243.             interval, value = param.split('=')
+244.             shift_params[interval.strip()] = float(operator + value.strip())
+245.         d = d.shift(**shift_params)
+246. 
+247.         return self._format_output(d, datetime_format)
+248. 
+249.     def _now(self, timezone: str, datetime_format: str | None) -> str:
+250.         return self._format_output(arrow.now(timezone), datetime_format)
+251. 
+252.     def parse(self, parser: Parser) -> nodes.Output:
+253.         """Parse datetime template and add datetime value."""
+254.         lineno = next(parser.stream).lineno
+255. 
+256.         node = parser.parse_expression()
+257. 
+258.         if parser.stream.skip_if('comma'):
+259.             datetime_format = parser.parse_expression()
+260.         else:
+261.             datetime_format = nodes.Const(None)
+262. 
+263.         if isinstance(node, nodes.Add):
+264.             call_method = self.call_method(
+265.                 '_datetime',
+266.                 [node.left, nodes.Const('+'), node.right, datetime_format],
+267.                 lineno=lineno,
+268.             )
+269.         elif isinstance(node, nodes.Sub):
+270.             call_method = self.call_method(
+271.                 '_datetime',
+272.                 [node.left, nodes.Const('-'), node.right, datetime_format],
+273.                 lineno=lineno,
+274.             )
+275.         else:
+276.             call_method = self.call_method(
+277.                 '_now',
+278.                 [node, datetime_format],
+279.                 lineno=lineno,
+280.             )
+281.         return nodes.Output([call_method], lineno=lineno)
+282.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/environment.py.**
+
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/environment.py (lines 1-220)
+
+<details>
+<summary>88 lines</summary>
+
+```
+1. """Jinja2 environment and extensions loading."""
+2. 
+3. from __future__ import annotations
+4. 
+5. from typing import Any
+6. 
+7. from jinja2 import Environment, StrictUndefined
+8. 
+9. from cookiecutter.exceptions import UnknownExtension
+10. from cookiecutter.extensions import DATETIME_FORMAT_PRESETS
+11. 
+12. 
+13. class ExtensionLoaderMixin:
+14.     """Mixin providing sane loading of extensions specified in a given context.
+15. 
+16.     The context is being extracted from the keyword arguments before calling
+17.     the next parent class in line of the child.
+18.     """
+19. 
+20.     def __init__(self, *, context: dict[str, Any] | None = None, **kwargs: Any) -> None:
+21.         """Initialize the Jinja2 Environment object while loading extensions.
+22. 
+23.         Does the following:
+24. 
+25.         1. Establishes default_extensions (currently just a Time feature)
+26.         2. Reads extensions set in the cookiecutter.json _extensions key.
+27.         3. Attempts to load the extensions. Provides useful error if fails.
+28.         4. Stores the context on the environment so extensions can read
+29.            per-extension configuration from ``_extensions_config``.
+30.         """
+31.         context = context or {}
+32. 
+33.         # Store context before super().__init__ so extensions can access it
+34.         # during their own initialization via _get_extension_config().
+35.         self._cookiecutter_context: dict[str, Any] = context  # type: ignore[misc]
+36. 
+37.         default_extensions = [
+38.             'cookiecutter.extensions.JsonifyExtension',
+39.             'cookiecutter.extensions.RandomStringExtension',
+40.             'cookiecutter.extensions.SlugifyExtension',
+41.             'cookiecutter.extensions.TimeExtension',
+42.             'cookiecutter.extensions.UUIDExtension',
+43.         ]
+44.         extensions = default_extensions + self._read_extensions(context)
+45. 
+46.         try:
+47.             super().__init__(extensions=extensions, **kwargs)  # type: ignore[call-arg]
+48.         except ImportError as err:
+49.             msg = f'Unable to load extension: {err}'
+50.             raise UnknownExtension(msg) from err
+51. 
+52.     def _read_extensions(self, context: dict[str, Any]) -> list[str]:
+53.         """Return list of extensions as str to be passed on to the Jinja2 env.
+54. 
+55.         If context does not contain the relevant info, return an empty
+56.         list instead.
+57.         """
+58.         try:
+59.             extensions = context['cookiecutter']['_extensions']
+60.         except KeyError:
+61.             return []
+62.         else:
+63.             return [str(ext) for ext in extensions]
+64. 
+65.     @staticmethod
+66.     def get_datetime_format_presets() -> dict[str, str]:
+67.         """Return the available datetime format preset names and patterns.
+68. 
+69.         Useful for tooling or documentation that wants to enumerate
+70.         the recognised preset names for ``_extensions_config.time.preset``.
+71.         """
+72.         return dict(DATETIME_FORMAT_PRESETS)
+73. 
+74. 
+75. class StrictEnvironment(ExtensionLoaderMixin, Environment):
+76.     """Create strict Jinja2 environment.
+77. 
+78.     Jinja2 environment will raise error on undefined variable in template-
+79.     rendering context.
+80.     """
+81. 
+82.     def __init__(self, **kwargs: Any) -> None:
+83.         """Set the standard Cookiecutter StrictEnvironment.
+84. 
+85.         Also loading extensions defined in cookiecutter.json's _extensions key.
+86.         """
+87.         super().__init__(undefined=StrictUndefined, **kwargs)
+88.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "DEFAULT_DATETIME_PRESET|datetime_format_presets|datetime_format",
+  "path": "/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo",
+  "output_mode": "content",
+  "glob": "**/*.{py,md,rst,txt,toml,yml,yaml}",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>32 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/environment.py:66:    def get_datetime_format_presets() -> dict[str, str]:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:43:DEFAULT_DATETIME_PRESET = 'datetime'
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:44:"""The preset applied when no explicit ``datetime_format`` is configured."""
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:198:      (default: :data:`DEFAULT_DATETIME_PRESET`).
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:199:    * ``datetime_format`` – explicit ``strftime`` format string; takes
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:212:        if 'datetime_format' in config:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:213:            default_format = config['datetime_format']
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:215:            preset = config.get('preset', DEFAULT_DATETIME_PRESET)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:218:        environment.extend(datetime_format=default_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:221:        environment.globals['datetime_format_presets'] = DATETIME_FORMAT_PRESETS
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:224:        self, d: arrow.Arrow, datetime_format: str | None
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:227:        if datetime_format is None:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:228:            datetime_format = self.environment.datetime_format  # type: ignore[attr-defined]
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:229:        return d.strftime(datetime_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:236:        datetime_format: str | None,
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:247:        return self._format_output(d, datetime_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:249:    def _now(self, timezone: str, datetime_format: str | None) -> str:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:250:        return self._format_output(arrow.now(timezone), datetime_format)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:259:            datetime_format = parser.parse_expression()
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:261:            datetime_format = nodes.Const(None)
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:266:                [node.left, nodes.Const('+'), node.right, datetime_format],
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:272:                [node.left, nodes.Const('-'), node.right, datetime_format],
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py:278:                [node, datetime_format],
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/.github/copilot-instructions.md:7:docker run --rm -v "$(pwd):/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/final_prompt.txt:52:docker exec bugbash-ecc8d1d6 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/final_prompt.txt:61:   docker exec bugbash-ecc8d1d6 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/tests/test_time_extension.py:29:def test_utc_default_datetime_format(environment) -> None:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/tests/test_time_extension.py:44:def test_environment_datetime_format(environment) -> None:
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/tests/test_time_extension.py:46:    environment.datetime_format = '%a, %d %b %Y %H:%M:%S'
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/tests/test_time_extension.py:55:    environment.datetime_format = '%a, %d %b %Y %H:%M:%S'
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/tests/test_time_extension.py:64:    environment.datetime_format = '%a, %d %b %Y %H:%M:%S'
+/tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/tests/test_time_extension.py:73:    environment.datetime_format = '%d %b %Y %H:%M:%S'
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### 💬 Copilot
+
+The code confirms the regression source: the extension now defaults to the `datetime` preset when no config is provided. I’m checking the failing behavior in-container, then I’ll make the minimal default-preserving fix.
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `bash`
+
+**Run targeted failing test**
+
+$ docker exec bugbash-ecc8d1d6 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs"
+
+<details>
+<summary>27 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_time_extension.py::test_utc_default_datetime_format FAILED
+
+=================================== FAILURES ===================================
+_______________________ test_utc_default_datetime_format _______________________
+
+environment = <jinja2.environment.Environment object at 0x7a978cd4d0c0>
+
+    def test_utc_default_datetime_format(environment) -> None:
+        """Verify default datetime format can be parsed."""
+        template = environment.from_string("{% now 'utc' %}")
+    
+>       assert template.render() == "2015-12-09"
+E       AssertionError: assert '2015-12-09 23:33:01' == '2015-12-09'
+E         
+E         - 2015-12-09
+E         + 2015-12-09 23:33:01
+
+tests/test_time_extension.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_time_extension.py::test_utc_default_datetime_format - AssertionError: assert '2015-12-09 23:33:01' == '2015-12-09'
+  
+  - 2015-12-09
+  + 2015-12-09 23:33:01
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.17s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py\n@@\n-DEFAULT_DATETIME_PRESET = 'datetime'\n+DEFAULT_DATETIME_PRESET = 'date'\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo/cookiecutter/extensions.py
+```
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+The patch is minimal: restore the implicit preset to `date`, which preserves explicit `preset` or `datetime_format` config and fixes the unconfigured `{% now %}` path. I’m running the relevant tests and then the full suite in the container.
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### ✅ `bash`
+
+**Run targeted and full pytest suite**
+
+$ docker exec bugbash-ecc8d1d6 bash -c "cd /repo && python3 -m pytest tests/test_time_extension.py::test_utc_default_datetime_format -xvs && python3 -m pytest tests/test_time_extension.py -q && python3 -m pytest -q"
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (42.3 KB). Saved to: /tmp/copilot-tool-output-1776668774883-hugneh.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_time_extension.py::test_utc_default_datetime_format PASSED
+
+================================ tests coverage ================================
+_______________ coverage: platform 
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776668774883-hugneh.txt.**
+
+/tmp/copilot-tool-output-1776668774883-hugneh.txt (lines 520--1)
+
+<details>
+<summary>5 lines</summary>
+
+```diff
+
+diff --git a/tmp/copilot-tool-output-1776668774883-hugneh.txt b/tmp/copilot-tool-output-1776668774883-hugneh.txt
+index 0000000..0000000 100644
+--- a/tmp/copilot-tool-output-1776668774883-hugneh.txt
++++ b/tmp/copilot-tool-output-1776668774883-hugneh.txt
+@@ -520,-20 +520,-20 @@
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_feature-cookiecutter-extension_config_presets-config_env-5af4b51f_gpt-5.4_mg9vo374/repo && git --no-pager diff
+
+<details>
+<summary>11 lines</summary>
+
+```diff
+diff --git a/cookiecutter/extensions.py b/cookiecutter/extensions.py
+index 352a314..3e2b240 100644
+--- a/cookiecutter/extensions.py
++++ b/cookiecutter/extensions.py
+@@ -40,7 +40,7 @@ Template authors can reference these by name in ``_extensions_config``::
+     }
+ """
+ 
+-DEFAULT_DATETIME_PRESET = 'datetime'
++DEFAULT_DATETIME_PRESET = 'date'
+ """The preset applied when no explicit ``datetime_format`` is configured."""
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 8s</sub>
+
+### 💬 Copilot
+
+Fixed the regression by restoring the implicit `{% now %}` default from the `datetime` preset back to the `date` preset in `cookiecutter/extensions.py`.
+
+**Root cause:** `DEFAULT_DATETIME_PRESET` had been changed to `'datetime'`, so unconfigured `{% now 'utc' %}` started formatting as `YYYY-MM-DD HH:MM:SS` instead of the historical `YYYY-MM-DD`. Explicit `preset` and `datetime_format` config still work unchanged.
+
+```diff
+diff --git a/cookiecutter/extensions.py b/cookiecutter/extensions.py
+index 352a314..3e2b240 100644
+--- a/cookiecutter/extensions.py
++++ b/cookiecutter/extensions.py
+@@ -40,7 +40,7 @@ Template authors can reference these by name in ``_extensions_config``::
+     }
+ """
+ 
+-DEFAULT_DATETIME_PRESET = 'datetime'
++DEFAULT_DATETIME_PRESET = 'date'
+ """The preset applied when no explicit ``datetime_format`` is configured."""
+```
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
