@@ -40,7 +40,7 @@ Template authors can reference these by name in ``_extensions_config``::
     }
 """
 
-DEFAULT_DATETIME_PRESET = 'datetime'
+DEFAULT_DATETIME_PRESET = 'date'
 """The preset applied when no explicit ``datetime_format`` is configured."""
 
 
